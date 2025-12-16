@@ -1,20 +1,39 @@
 import 'package:flutter/material.dart';
 
-
 class Fields extends StatelessWidget {
   final String hintText;
-  final TextEditingController? controller;
-  
-  const Fields({super.key, required this.hintText,  this.controller});
+  final TextEditingController controller;
+  final TextInputType keyboardType;
+
+  const Fields({
+    super.key,
+    required this.hintText,
+    required this.controller,
+    this.keyboardType = TextInputType.text,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return  Container(
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
-      child: TextField(
-        controller: controller,
-        decoration: InputDecoration(hintText: hintText, fillColor: Colors.grey, contentPadding: const EdgeInsets.symmetric(vertical: 6, horizontal:10), filled: true, border: OutlineInputBorder(borderRadius: BorderRadius.circular(10),
-        borderSide: BorderSide.none))
+    return TextField(
+      controller: controller,
+      keyboardType: keyboardType,
+      decoration: InputDecoration(
+        hintText: hintText,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 14,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: Colors.grey),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: Colors.blue),
+        ),
       ),
     );
   }

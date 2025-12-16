@@ -1,37 +1,55 @@
 import 'package:flutter/material.dart';
 import 'package:activitygen/models/data.dart';
+import 'package:activitygen/services/api_service.dart';
 
 class ActivityState extends ChangeNotifier {
-  Welcome? activity;
+  final ApiService _api = ApiService();
+
+  Welcome activity = Welcome(
+    activity: '',
+    availability: 0.0,
+    type: '',
+    participants: 0,
+    price: 0.0,
+    accessibility: '',
+    duration: '',
+    kidFriendly: false,
+    link: '',
+    key: '',
+  );
+
   bool isLoading = false;
   String? error;
 
-  Future<void> fetchActivity() async {
+  Future<void> fetchActivity({
+    String? key,
+    String? type,
+    int? participants,
+  }) async {
     isLoading = true;
+    error = null;
     notifyListeners();
 
     try {
-      // API call will go here
-      await Future.delayed(const Duration(seconds: 2)); // mock
+       final trimmedKey = key?.trim();
+    final trimmedType = type?.trim();
 
-      activity = Welcome(
-        activity: 'Go cycling',
-        availability: 0.9,
-        type: 'Outdoor',
-        participants: 2,
-        price: 0.0,
-        accessibility: 'High',
-        duration: '45 min',
-        kidFriendly: true,
-        link: '',
-        key: 'api_key',
+    if (trimmedKey != null && trimmedKey.isNotEmpty) {
+      activity = await _api.getActivityByKey(trimmedKey);
+    } else if ((trimmedType != null && trimmedType.isNotEmpty) || participants != null) {
+      activity = await _api.getActivityByFilter(
+        type: trimmedType,
+        participants: participants,
       );
+    } else {
+      // All fields empty -> get random
+      activity = await _api.getRandomActivity();
+    }
     } catch (e) {
-      error = 'Failed to load activity';
+      error = 'Network error occurred';
     }
 
     isLoading = false;
     notifyListeners();
   }
 }
- 
