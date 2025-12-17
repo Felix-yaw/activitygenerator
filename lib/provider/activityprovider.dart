@@ -46,7 +46,8 @@ class ActivityState extends ChangeNotifier {
       activity = await _api.getRandomActivity();
     }
     } catch (e) {
-      error = 'Network error occurred';
+       debugPrint('ERROR: $e');
+  error = e.toString();
     }
 
     isLoading = false;

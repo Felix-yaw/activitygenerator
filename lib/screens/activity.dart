@@ -124,12 +124,16 @@ class ActivityPage extends StatelessWidget {
                   ? null
                   : () {
                       final key = keyController.text.trim();
+                      final participants = participantController.text.trim();
+                      final type = typeController.text.trim();
 
-                      if (key.isNotEmpty) {
-                        context
-                            .read<ActivityState>()
-                            .fetchActivity(key: key);
-                      }
+           
+                        context.read<ActivityState>().fetchActivity( key: key.isEmpty ? null : key,
+          type: type.isEmpty ? null : type,
+          participants: participants.isEmpty
+              ? null
+              : int.tryParse(participants),);
+                      
                     },
               icon: const Icon(Icons.refresh),
               label: const Text('Fetch Activity'),
